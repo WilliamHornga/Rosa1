@@ -1,0 +1,12 @@
+# STM32 Compiler Output Files
+/Debug/
+/Release/
+*.elf
+*.bin
+*.hex
+*.map
+*.o
+*.d
+
+# Eclipse / IDE Settings
+.settings/
