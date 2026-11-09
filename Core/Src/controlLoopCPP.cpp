@@ -88,24 +88,17 @@ void controlLoopCPP()
 	    // === LOOP ===
 	    while(1)
 	    {
-	    	// Måste ändra så att freq är rätt för alla enheter. just nu 50Hz är bara bra för servon
 	    	iter++;
 
-	    	// A. UPDATE SENSOR DATA
-			// This reads I2C, converts raw values, and runs the Complementary Filter
-			//imu.update();
 	    	while ((HAL_GetTick() - lastTick) < loopTimeMs)
 	    	{
 	    		// Delay
 	    	}
 
-
+	    	// Control loop update for the plane object
 	    	plane->update(dt);
-			//float testThrottle = 0.20f;
 
 	    	lastTick += loopTimeMs;
-			//esc.setThrottle(testThrottle);
-
 
 	}
 }

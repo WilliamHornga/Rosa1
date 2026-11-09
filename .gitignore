@@ -9,4 +9,4 @@
 *.d
 
 # Eclipse / IDE Settings
-.settings/
+.settings/Debug/  Release/  *.elf  *.bin  *.hex  *.map  *.o  *.su  *.d 

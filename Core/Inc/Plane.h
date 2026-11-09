@@ -39,13 +39,6 @@ public:
     
     // Set receiver channel values: leftX, leftY, rightX, rightY, and optional buttons (as bitmask)
     void setReceiverChannels(const uint16_t* channels, size_t numChannels);
-
-    //IMU& getIMU() { return imu; }
-    //GPS& getGPS() { return gps; }
-    //ESC& getESC() { return esc; }
-    //Receiver& getReceiver() { return receiver; }
-
-
     ~Plane();
 
 private:

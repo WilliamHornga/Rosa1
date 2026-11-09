@@ -66,16 +66,20 @@ void Plane::begin() {
     aileronR.begin();
     vTailL.begin();
     vTailR.begin();
+
+    // initialize sensors
     uint8_t sensorStatus = imu.begin();
+
+    // initialize motor control
     esc.begin();
     esc.setThrottle(0.0f);
     HAL_Delay(3000);
 
+    // Initialize receiver
     receiver.begin();
+
+    // Initialize Flight stabilization control
     planeController.begin();
-
-
-
 
 };
 
@@ -90,9 +94,6 @@ void Plane::update(float dt) {
     this->currentPitch = imu.data.pitch;
     this->currentRoll = imu.data.roll;
     this->currentYaw = imu.data.yaw;
-
-
-
 
     // Read new reciever data
 	receiver.update();
@@ -120,13 +121,11 @@ void Plane::update(float dt) {
 	debug_data.aileronRight = this->aileronR.getPosition();
 	debug_data.VTailLeft    = this->vTailL.getPosition();
 	debug_data.VTailRight   = this->vTailR.getPosition();
-
-
 }
+
 
 void Plane::stabilize(float dt) {
     // Call this function to make the flight controller adjust the flaps
-
 
     ControlOutput result = planeController.update(
         this->currentPitch, this->currentRoll, this->currentYaw, this->currentSpeed,
@@ -151,10 +150,6 @@ void Plane::stabilize(float dt) {
     //esc.setThrottle(result.throttle);
     esc.setThrottle(desiredSpeed);
 }
-
-
-
-
 
 
 void Plane::setReceiverChannels(const uint16_t* channels, size_t numChannels) {
